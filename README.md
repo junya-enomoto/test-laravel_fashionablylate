@@ -175,7 +175,8 @@ phpMyAdmin は、MySQL データベースを管理するためのツールです
 
 ## ER 図
 
-![ER図](https://raw.githubusercontent.com/junya-enomoto/test-laravel_fashionablylate/main/src/public/.docs/test-laravel_ER.png)
+[![ER図](https://img.shields.io/badge/クリックでER図を表示-blue?style=for-the-badge&logo=github)](https://github.com/junya-enomoto/test-laravel_fashionablylate/blob/main/docs/images/test-laravel_ER.png)
+
 
 ## URL
 
