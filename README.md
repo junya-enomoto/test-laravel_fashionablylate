@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/23268205/README.md)
 # FashionablyLate
 
 ## 環境構築
@@ -60,7 +59,42 @@
           - 8080:80
     ```
 
-2.  **.env ファイルの作成と設定:**
+2.  **Docker コンテナの起動とイメージのビルド:**
+
+    以下のコマンドを実行して、Docker コンテナを起動し、必要なイメージをビルドします。
+
+    ```bash
+    docker-compose up -d --build
+    ```
+
+3.  **アプリケーションコンテナへの接続:**
+
+    以下のコマンドを実行して、アプリケーションコンテナに接続します。
+
+    ```bash
+    docker-compose exec php bash
+    ```
+
+    - `php` は、`docker-compose.yml` で定義されたコンテナ名を指定しています。
+    - `bash` は、コンテナ内で実行するコマンドを指定しています。
+
+4.  **Composer install:**
+
+    以下のコマンドを実行して、プロジェクトに必要なライブラリをインストールします。
+
+    ```bash
+    composer install
+    ```
+
+5.  **Laravel のインストール :**
+
+    コンテナ内で、Laravel プロジェクトを作成します。
+
+    ```bash
+    composer create-project --prefer-dist laravel/laravel .
+    ```
+
+6.  **.env ファイルの作成と設定:**
 
     `.env.example` ファイルをコピーして `.env` ファイルを作成します。
 
@@ -87,34 +121,7 @@
     # その他の設定
     ```
 
-3.  **Docker コンテナの起動とイメージのビルド:**
-
-    以下のコマンドを実行して、Docker コンテナを起動し、必要なイメージをビルドします。
-
-    ```bash
-    docker-compose up -d --build
-    ```
-
-4.  **アプリケーションコンテナへの接続:**
-
-    以下のコマンドを実行して、アプリケーションコンテナに接続します。
-
-    ```bash
-    docker-compose exec php bash
-    ```
-
-    - `php` は、`docker-compose.yml` で定義されたコンテナ名を指定しています。
-    - `bash` は、コンテナ内で実行するコマンドを指定しています。
-
-5.  **Composer install:**
-
-    以下のコマンドを実行して、プロジェクトに必要なライブラリをインストールします。
-
-    ```bash
-    composer install
-    ```
-
-6.  **アプリケーションキーの生成:**
+7.  **アプリケーションキーの生成:**
 
     以下のコマンドを実行して、アプリケーションキーを生成します。
 
@@ -124,7 +131,7 @@
 
     - アプリケーションキーは、セッションや暗号化などの機能に必要です。
 
-7.  **データベースのマイグレーションとシーディング実行:**
+8.  **データベースのマイグレーションとシーディング実行:**
 
     以下のコマンドを実行して、データベースのマイグレーションを実行し、初期データを投入します。
 
@@ -175,7 +182,7 @@ phpMyAdmin は、MySQL データベースを管理するためのツールです
 
 ## ER 図
 
-![ER図](https://github.com/junya-enomoto/test-laravel_fashionablylate/raw/main/src/public/.docs/test-laravel_ER.png)
+![ER図](./public/.docs/test-laravel_ER.png)
 
 ## URL
 
